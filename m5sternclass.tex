@@ -1,0 +1,535 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,color}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Hankel determinants in the class of Stern's diatomic sequence},pdfauthor={Guo-Niu Han}}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vv}{\nu_2}
+\DeclareMathOperator{\val}{val}
+
+\newtheorem{Theorem}{Theorem}[section]
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Corollary}[Theorem]{Corollary}
+\newtheorem{Conjecture}[Theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{Remark}[Theorem]{Remark}
+\newtheorem{Example}[Theorem]{Example}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Hankel determinants in the class of Stern's sequence]
+{Hankel determinants in the class of\\ Stern's diatomic sequence}
+
+\author{Guo-Niu Han}
+\address{I.R.M.A., UMR 7501, Universit\'e de Strasbourg et CNRS,
+7 rue Ren\'e-Descartes, F-67084 Strasbourg, France}
+\email{guoniu.han@unistra.fr}
+\thanks{Draft, December 2026. The proofs have not yet been fully checked by the author; this will be done before journal
+submission.}
+
+\date{December 25, 2026}
+
+\keywords{Stern's diatomic sequence, Hankel determinant, Hankel continued fraction,
+automatic sequence, Mahler function, $2$-adic valuation}
+\subjclass[2020]{Primary 11B85, 11C20; Secondary 05A15, 11A55, 11T55, 15B05}
+
+\begin{abstract}
+The generating function of Stern's diatomic sequence is $x\prod_{k\ge0}\rho(x^{2^k})$ with $\rho(x)=1+x+x^2$. In a previous
+paper we proved that its Hankel determinants $H_n$ are nonzero for every $n\ge2$, with $2$-adic valuation $n-2$ if
+$n\not\equiv1\pmod4$ and $n-1$ if $n\equiv1\pmod4$. Here we study all polynomials $\rho\in\Z[x]$ with $\rho(0)=1$ and
+$\rho(x)\equiv1+x+x^2\pmod4$. The valuation is still $n-2$ for $n\not\equiv1\pmod4$. We give a necessary and sufficient condition for
+the valuation to be $n-1$ for every $n\equiv1\pmod4$, $n\ge5$; it is an explicit system of linear congruences modulo~$8$ on the
+coefficients of~$\rho$. For $\rho(x)=1+c_1x+\cdots+c_8x^8$ it is the single congruence $c_2+c_3+c_7\equiv1\pmod8$,
+and for $\rho(x)=1+x+x^2+4x^i$ it holds if and only if $i=1$, $i=4$ or $i=2^a+4$ with $a\ge0$. For every such $\rho$, the
+set of all $n$ with valuation $n-1$ is $2$-automatic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a power series $F(x)=\sum_{n\ge0}f_nx^n$, the \emph{Hankel determinants} of $F$ are
+$$
+H_n(F)=\det\bigl(f_{i+j}\bigr)_{0\le i,j\le n-1}\qquad(n\ge1),\qquad H_0(F)=1 .
+$$
+Let $\rho\in\Z[x]$ be a polynomial with $\rho(0)=1$, and let
+\begin{equation}\label{eq:f}
+G(x)=\prod_{k\ge0}\rho(x^{2^k}),\qquad f(x)=x\,G(x),\qquad H_n=H_n(f).
+\end{equation}
+The series $G$ satisfies the Mahler-type equation $G(x)=\rho(x)\,G(x^2)$. If $\rho(x)=1+c_1x+c_2x^2+\cdots$, then the
+coefficient of $x^n$ in $G$ is the sum of the products $\prod_kc_{\varepsilon_k}$ (with $c_0=1$) over all representations
+$n=\sum_{k\ge0}\varepsilon_k2^k$ with integers $\varepsilon_k\ge0$. In other words, it counts the partitions of $n$ into powers of~$2$, with
+weights depending on the multiplicities of the parts. Since $f(0)=0$, we have $H_1=0$ for every~$\rho$.
+
+For $\rho(x)=1+x+x^2$ the series $f$ is the generating function of Stern's diatomic sequence
+$0,1,1,2,1,3,2,3,1,4,\dots$ \cite{Stern1858,Carl64}; see also~\cite{Rez90} for binary partition functions. In~\cite{HanStern} we proved that in this case
+\begin{equation}\label{eq:law}
+\vv(H_n)=\begin{cases}n-2,&\text{if }n\not\equiv1\pmod4,\\ n-1,&\text{if }n\equiv1\pmod4,\end{cases}
+\qquad\text{for every }n\ge2,
+\end{equation}
+where $\vv$ is the $2$-adic valuation, with $\vv(0)=+\infty$; in particular $H_n\ne0$ for every $n\ge2$. The proof, by the \emph{lifting method}, uses the Hankel continued
+fractions of~\cite{p94} and a determinant formula modulo~$4$. The nonvanishing of the Hankel determinants of such
+products has been studied since the work of Allouche, Peyri\`ere, Wen and Wen on the Thue--Morse sequence~\cite{APWW}, in
+particular because of its consequences in Diophantine approximation; see
+\cite{BHWY} and the references in~\cite{HanStern}, and~\cite{Bad} for the continued fractions of Mahler functions.
+
+In the present paper we ask for which polynomials $\rho$ the law~\eqref{eq:law} of Stern's sequence remains true. We
+answer this question in \emph{Stern's class}, that is, the set of all polynomials
+\begin{equation}\label{eq:class}
+\rho(x)=1+x+x^2+4\tau(x),\qquad \tau(x)=\sum_{i\ge1}\tau_ix^i\in\Z[x].
+\end{equation}
+To state the result we need a sequence of polynomials. Let $\mu$ be an indeterminate, and define
+$p_k\in\F_2[\mu]$ for $k\ge-2$ by
+\begin{equation}\label{eq:p}
+p_{-2}=p_{-1}=1,\qquad p_0=p_1=p_2=0,\qquad p_k=\mu\,(p_{k-2}+p_{k-3}+p_{k-4})\quad(k\ge3).
+\end{equation}
+For example, $p_3=\mu(p_1+p_0+p_{-1})=\mu$ and $p_4=\mu(p_2+p_1+p_0)=0$. Then define $r_i\in\F_2[\mu]$ for $i\ge1$ by
+\begin{equation}\label{eq:r}
+r_{2j+1}=p_j+\mu\,(p_{j-1}+p_{j-2})^2,\qquad r_{2j+2}=\mu\,p_{j-1}^2\qquad(j\ge0).
+\end{equation}
+The first values are
+$$
+\begin{array}{c|cccccccccccccccc}
+i&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\\hline
+\rule{0pt}{2.6ex}r_i&0&\mu&\mu&0&0&0&\mu&0&\mu^3&\mu^3&\mu^2+\mu^3&0&\mu^2+\mu^5&\mu^5&\mu^2+\mu^3&\mu^5
+\end{array}
+$$
+
+\begin{Theorem}\label{th:main}
+Let $\rho$ be a polynomial of Stern's class~\eqref{eq:class}, and let $\bar\tau_i\in\F_2$ be the reduction of $\tau_i$ modulo~$2$.
+\begin{enumerate}
+\item[(i)] For every $n\ge2$, $\vv(H_n)=n-2$ if $n\not\equiv1\pmod4$, and $\vv(H_n)\ge n-1$ if $n\equiv1\pmod4$.
+\item[(ii)] The law~\eqref{eq:law} holds if and only if
+\begin{equation}\label{eq:cond}
+\sum_{i\ge1}\bar\tau_i\,r_i=0\qquad\text{in }\F_2[\mu].
+\end{equation}
+\end{enumerate}
+In particular, under condition~\eqref{eq:cond}, $H_n\ne0$ for every $n\ge2$.
+\end{Theorem}
+
+For $\tau=0$, Theorem~\ref{th:main} is~\cite[Theorem~1.1]{HanStern}, which is used in the proof. Condition~\eqref{eq:cond} depends only on
+$\rho$ modulo~$8$, and it is a system of linear congruences modulo~$2$ on the $\tau_i$, one for each power of~$\mu$. For example, when
+$\deg\tau\le12$ the system is
+$$
+\tau_2+\tau_3+\tau_7\equiv0,\qquad \tau_{11}\equiv0,\qquad \tau_9+\tau_{10}+\tau_{11}\equiv0\pmod2 .
+$$
+In particular the law~\eqref{eq:law} holds for every $\rho$ with $\rho(x)\equiv1+x+x^2\pmod8$. In small degree there is a
+dichotomy.
+
+\begin{Corollary}\label{cor:deg8}
+Let $\rho(x)=1+c_1x+\cdots+c_8x^8\in\Z[x]$ with $\rho(x)\equiv1+x+x^2\pmod4$. Then $c_2+c_3+c_7\equiv1$ or $5\pmod8$, and
+\begin{enumerate}
+\item[(a)] if $c_2+c_3+c_7\equiv1\pmod8$, then the law~\eqref{eq:law} holds, and $H_n\ne0$ for every $n\ge2$;
+\item[(b)] if $c_2+c_3+c_7\equiv5\pmod8$, then $\vv(H_n)\ge n$ for every $n\ge5$ with $n\equiv1\pmod4$.
+\end{enumerate}
+\end{Corollary}
+
+In case~(b) some $H_n$ with $n\equiv1\pmod4$ may be zero (Example~\ref{ex:zero}). We can also determine all indices $i$ with $r_i=0$, and
+this gives an explicit infinite family.
+
+\begin{Theorem}\label{th:mono}
+We have $r_i=0$ if and only if $i=1$, $i=4$, or $i=2^a+4$ with $a\ge0$. Consequently, for $i\ge1$ and an odd integer~$c$, the law~\eqref{eq:law} holds for
+$$
+\rho(x)=1+x+x^2+4c\,x^i
+$$
+if and only if $i\in\{1,4\}\cup\{2^a+4:a\ge0\}=\{1,4,5,6,8,12,20,36,68,\dots\}$.
+\end{Theorem}
+
+More generally, the law~\eqref{eq:law} holds whenever $\tau_i$ is even for every $i$ outside this set.
+
+Theorem~\ref{th:main}(ii) is a consequence of the following result, which describes the determinants $H_n$, $n\equiv1\pmod4$,
+for every polynomial of the class.
+
+\begin{Theorem}\label{th:D}
+Let $\rho$ be a polynomial of Stern's class~\eqref{eq:class}. By Theorem~\ref{th:main}(i), for every $i\ge0$ there is a unique $D_i\in\F_2$ with
+$H_{4i+5}/2^{4i+3}\equiv2D_i\pmod4$, and $\vv(H_{4i+5})=4i+4$ if and only if $D_i=1$. In $\F_2[[y]]$ we have
+\begin{equation}\label{eq:Dgf}
+\sum_{i\ge0}D_i\,y^i=\frac1{1+y}+\frac1y\sum_{k\ge0}\gamma(y)^{2^k},\qquad
+\gamma(y)=\sum_{i\ge1}\bar\tau_i\;r_i\Bigl(\frac{y}{(1+y)^2}\Bigr)\in y\,\F_2[[y]].
+\end{equation}
+In particular, this series is algebraic over $\F_2(y)$, and the set of all $n\ge2$ with $\vv(H_n)=n-1$ is $2$-automatic.
+\end{Theorem}
+
+The proof compares $\rho$ with Stern's polynomial $1+x+x^2$. After one step of a continued fraction, the series $f$ of the two
+polynomials lead to two series with the same reduction modulo~$2$. The difference of the Hankel determinants of these two series modulo~$4$ is given by
+the solution $E$ of a quadratic equation over~$\F_2(x)$, whose right-hand side is a polynomial depending linearly on~$\tau$ modulo~$2$ (Section~\ref{sec:diff}).
+The generating function of the coefficients which we need is then a trace, computed by residues, and the polynomials $p_k$ are the power sums of the roots of $X^4+\mu(X^2+X+1)$
+(Section~\ref{sec:power}). The results used from~\cite{HanStern} are recalled in Section~\ref{sec:known}. Theorem~\ref{th:main}(i) is proved in
+Section~\ref{sec:first}, and the other results in Section~\ref{sec:end}. Section~\ref{sec:ex} contains examples, remarks, and a conjecture on the
+number of independent congruences in~\eqref{eq:cond}.
+
+\section{Results used from the previous paper}\label{sec:known}
+
+Throughout the paper, $\rho_0(x)=1+x+x^2$, and a bar denotes reduction modulo~$2$. For $F\in\F_2[[x]]$, the even part $F^e$ and the odd part $F^o$ are the unique
+series in $\F_2[[x]]$ with
+\begin{equation}\label{eq:evenodd}
+F(x)=F^e(x)^2+x\,F^o(x)^2 .
+\end{equation}
+Both $F\mapsto F^e$ and $F\mapsto F^o$ are additive. The following lemma is the basis of the grafting technique.
+
+\begin{Lemma}[{\cite{p94}, see~\cite[Lemma~2.1]{HanStern}}]\label{lem:step}
+Let $F(x)=v_0x^k/\bigl(U(x)-x^{k+2}F_1(x)\bigr)$, where $k\ge0$, $v_0\ne0$, $F_1$ is a power series, and $U$ is a polynomial with $\deg U\le k+1$ and $U(0)=1$. Then
+$H_n(F)=(-1)^{k(k+1)/2}v_0^nH_{n-k-1}(F_1)$ for $n\ge k+1$.
+\end{Lemma}
+
+Let $\Psi_0\in\Z[[x]]$ be the series of~\cite[(3.1)]{HanStern}, defined for Stern's sequence, that is, for $\rho=\rho_0$. By~\cite[(3.2) and~(3.3)]{HanStern},
+\begin{equation}\label{eq:psi0}
+\rho_0(x)\Psi_0(x)=1+x^3\Psi_0(x^2),\qquad x^3\bar\Psi_0(x)^2+\rho_0(x)\bar\Psi_0(x)+1=0 .
+\end{equation}
+Let $\Gamma\in\Z[[x]]$ be the series of~\cite[(3.4)]{HanStern}, for which $\bar\Gamma=\bar\Psi_0$, and write
+$\Psi_0=\Gamma+2\Delta_0$ with $\Delta_0\in\Z[[x]]$. Finally, let $C_i\in\F_2[x]$ be the polynomials defined by
+$\sum_{i\ge0}C_i(x)\,t^i=1/\bigl(1+\rho_0(x)t+x^8t^2\bigr)$.
+
+\begin{Proposition}\label{prop:known1}
+Let $\Psi\in\Z[[x]]$ with $\bar\Psi=\bar\Psi_0$, and write $\Psi=\Gamma+2\Delta$ with $\Delta\in\Z[[x]]$.
+\begin{enumerate}
+\item[(a)] $H_m(\Psi)$ is odd if and only if $m\not\equiv3\pmod4$.
+\item[(b)] For $i\ge0$, $H_{4i+3}(\Psi)\equiv2\,[x^{4i+2}]\bigl(C_i(x)\,\bar\Delta^e(x)\bigr)\pmod4$.
+\end{enumerate}
+\end{Proposition}
+
+\begin{proof}
+For $\Psi=\Psi_0$ these are Corollaries~3.3 and~3.6 of~\cite{HanStern}. The proofs are the same in general. Part~(a) depends only on
+$\bar\Psi$, whose Hankel continued fraction is given in~\cite[Proposition~3.2]{HanStern}. Part~(b) follows from~\cite[Theorem~2.4(i)]{HanStern}, which is valid for every
+$F\in\Z[[x]]$. We apply it to $F=\Psi$ and to the lift $\Gamma$ of the continued fraction of $\bar\Psi=\bar\Psi_0$, whose convergent
+denominators satisfy $Q_{3i+2}=C_i$ by~\cite[Proposition~3.5]{HanStern}.
+\end{proof}
+
+Let $\val$ be the valuation of an algebraic closure of $\F_2((y))$ with $\val(y)=1$. The polynomial
+\begin{equation}\label{eq:V}
+V(x)=(1+y)^2x^4+y\,\rho_0(x)
+\end{equation}
+has the constant derivative $V'(x)=y$, so it has four distinct roots $x_1,\dots,x_4$ in this closure. They satisfy $\val(x_j)\ge1/4$, by~\cite[Lemma~3.9]{HanStern}. Since a finite
+extension of $\F_2((y))$ is complete, every power series of $\F_2[[x]]$ can be evaluated at~$x_j$, and this evaluation is a ring homomorphism.
+
+\begin{Proposition}\label{prop:known2}
+\begin{enumerate}
+\item[(a)] For every $Z\in\F_2[[x]]$, in $\F_2[[y]]$,
+$$\sum_{i\ge0}\,[x^{4i+2}]\bigl(C_i(x)Z(x)\bigr)\,y^i=\frac1y\sum_{j=1}^4x_jZ(x_j).$$
+\item[(b)] For $Z=\bar\Delta_0^e$ this series is equal to $1/(1+y)$.
+\end{enumerate}
+\end{Proposition}
+
+\begin{proof}
+(a) Substituting $t=y/x^4$ in the generating function of the $C_i$, the left-hand side is, as in~\cite[(3.11)]{HanStern}, the coefficient of $x^{-1}$ in $xZ(x)/V(x)$,
+computed in $\F_2((x))[[y]]$. By~\cite[Lemma~3.9]{HanStern}, with $d=4$, $\eta(y)=(1+y)^2$ and $W=\rho_0$, it is equal to $\sum_jx_jZ(x_j)/V'(x_j)$, and $V'(x_j)=y$.
+(b) This is~\cite[Proposition~3.11]{HanStern}.
+\end{proof}
+
+\section{The first step of the continued fraction}\label{sec:first}
+
+Let $\rho$ be a polynomial of Stern's class~\eqref{eq:class}, $\rho(x)=1+c_1x+c_2x^2+\cdots$. Since $G(x)=\rho(x)G(x^2)$ and $G(x^2)\equiv G(x)^2\pmod2$, we have
+$1/G(x)\equiv\rho(x)\equiv\rho_0(x)\pmod2$. From $G(x)=1+c_1x+(c_1+c_2)x^2+\cdots$ we get
+\begin{equation}\label{eq:U}
+\frac1{G(x)}\equiv U(x)\pmod{x^3},\qquad U(x)=1-c_1x+(c_1^2-c_1-c_2)\,x^2 .
+\end{equation}
+All the coefficients of $1/G$ of degree at least~$3$ are even. So there is a series $\Psi\in\Z[[x]]$ with
+\begin{equation}\label{eq:psi}
+\frac1{G(x)}=U(x)+2x^3\Psi(x),\qquad f(x)=\frac{x}{U(x)-x^3\bigl(-2\Psi(x)\bigr)} .
+\end{equation}
+Lemma~\ref{lem:step} with $k=1$, $v_0=1$ and $F_1=-2\Psi$ gives, for $n\ge2$,
+\begin{equation}\label{eq:graft}
+H_n=-H_{n-2}(-2\Psi)=(-1)^{n-1}\,2^{n-2}\,H_{n-2}(\Psi).
+\end{equation}
+
+\begin{Proposition}\label{prop:mahler}
+There is a polynomial $\lambda\in\Z[x]$ such that
+\begin{equation}\label{eq:mahler}
+\rho(x)\Psi(x)=1+2\lambda(x)+x^3\,\Psi(x^2),
+\end{equation}
+and its reduction modulo~$2$ is
+\begin{equation}\label{eq:lambda}
+\bar\lambda(x)=\bar\tau_1+\bar\tau_2\,x+\rho_0(x)\sum_{i\ge3}\bar\tau_i\,x^{i-3} .
+\end{equation}
+\end{Proposition}
+
+\begin{proof}
+Inserting~\eqref{eq:psi} into $1/G(x^2)=\rho(x)/G(x)$ gives
+\begin{equation}\label{eq:N}
+U(x^2)-\rho(x)U(x)=2x^3N(x),\qquad N(x)=\rho(x)\Psi(x)-x^3\Psi(x^2),
+\end{equation}
+so $N$ is a polynomial with integer coefficients. Since $c_1=1+4\tau_1$ and $c_2=1+4\tau_2$, we have $U=U_0+4u$ with
+$$
+U_0(x)=1-x-x^2,\qquad u(x)=-\tau_1x+(\tau_1+4\tau_1^2-\tau_2)\,x^2 .
+$$
+Here $\rho_0U_0=1-(x+x^2)^2$, so $U_0(x^2)-\rho_0(x)U_0(x)=2x^3$. With $\rho=\rho_0+4\tau$, \eqref{eq:N} becomes
+$$
+x^3\bigl(N(x)-1\bigr)=2\bigl(K(x)-4\tau(x)u(x)\bigr),\qquad K(x)=u(x^2)-\rho_0(x)u(x)-\tau(x)U_0(x) .
+$$
+Hence the polynomial $K-4\tau u$ is divisible by $x^3$ in $\Z[x]$, and $N=1+2\lambda$ with $\lambda=(K-4\tau u)/x^3\in\Z[x]$. This is~\eqref{eq:mahler}.
+Modulo~$2$, $U_0\equiv\rho_0$, so $x^3\bar\lambda=\bar u(x^2)+\rho_0\,(\bar u+\bar\tau)$, where
+$$
+\bar u(x)=\bar\tau_1x+(\bar\tau_1+\bar\tau_2)x^2,\qquad \bar u(x)+\bar\tau(x)=\bar\tau_1x^2+\sum_{i\ge3}\bar\tau_ix^i .
+$$
+Since $\bar u(x^2)+\bar\tau_1x^2\rho_0(x)=\bar\tau_1x^2+(\bar\tau_1+\bar\tau_2)x^4+\bar\tau_1(x^2+x^3+x^4)=\bar\tau_1x^3+\bar\tau_2x^4$, we
+get~\eqref{eq:lambda}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(i)]
+Reducing~\eqref{eq:mahler} modulo~$2$ gives $x^3\bar\Psi^2+\rho_0\bar\Psi+1=0$. By~\eqref{eq:psi0}, $\bar\Psi_0$ satisfies the same equation, which has only one solution
+in $\F_2[[x]]$, because its coefficients are determined recursively. So
+\begin{equation}\label{eq:same}
+\bar\Psi=\bar\Psi_0 .
+\end{equation}
+By~\eqref{eq:graft}, $\vv(H_n)=n-2+\vv(H_{n-2}(\Psi))$ for $n\ge2$, and by Proposition~\ref{prop:known1}(a), $H_{n-2}(\Psi)$ is odd if and only if
+$n\not\equiv1\pmod4$.
+\end{proof}
+
+\section{The difference with Stern's sequence}\label{sec:diff}
+
+By~\eqref{eq:same} we can write $\Psi=\Gamma+2\Delta$ with $\Delta\in\Z[[x]]$. By~\eqref{eq:graft} with $n=4i+5$ and Proposition~\ref{prop:known1}(b), the elements
+$D_i\in\F_2$ of Theorem~\ref{th:D} are
+\begin{equation}\label{eq:D}
+D_i=[x^{4i+2}]\bigl(C_i(x)\,\bar\Delta^e(x)\bigr)\qquad(i\ge0).
+\end{equation}
+Put $E=\bar\Delta+\bar\Delta_0\in\F_2[[x]]$.
+
+\begin{Proposition}\label{prop:E}
+We have
+\begin{equation}\label{eq:E}
+\rho_0(x)E(x)+x^3E(x)^2=\bar\lambda(x) .
+\end{equation}
+Moreover, if $\bar\lambda=a^2+xb^2$ with $a,b\in\F_2[x]$, then the series $w(x)=x\,E^e(x)$ satisfies
+\begin{equation}\label{eq:w}
+w^2+w=\frac{x\,\bigl((1+x)a+xb+xa^2\bigr)}{\rho_0} .
+\end{equation}
+\end{Proposition}
+
+\begin{proof}
+Inserting $\Psi=\Gamma+2\Delta$ and $\rho=\rho_0+4\tau$ in~\eqref{eq:mahler} gives
+$$
+2\bigl(\rho(x)\Delta(x)-x^3\Delta(x^2)\bigr)=\bigl(1+x^3\Gamma(x^2)-\rho_0(x)\Gamma(x)\bigr)+2\lambda(x)-4\tau(x)\Gamma(x),
+$$
+and~\eqref{eq:psi0} gives in the same way $2\bigl(\rho_0(x)\Delta_0(x)-x^3\Delta_0(x^2)\bigr)=1+x^3\Gamma(x^2)-\rho_0(x)\Gamma(x)$. We subtract, divide by~$2$ and
+reduce modulo~$2$. Since $\bar\rho=\rho_0$ and $\bar\Delta(x^2)=\bar\Delta(x)^2$, and squaring is additive, this is~\eqref{eq:E}.
+
+Write $Z=E^e$ and $Y=E^o$, so that $E=Z^2+xY^2$. Expanding the squares, we get
+$$
+\bigl((1+x)Z+xY\bigr)^2+x\,\bigl(Z+(1+x)Y+xE\bigr)^2=\rho_0Z^2+x\rho_0Y^2+x^3E^2=\rho_0E+x^3E^2 .
+$$
+By~\eqref{eq:E} and the uniqueness in~\eqref{eq:evenodd}, $(1+x)Z+xY=a$ and $Z+(1+x)Y+xE=b$. We multiply the first equation by $1+x$, the second by~$x$, and
+add: $\rho_0Z+x^2E=(1+x)a+xb$. Moreover
+$$
+x^2E=x^2Z^2+x\,(xY)^2=x^2Z^2+x\,\bigl(a+(1+x)Z\bigr)^2=x\rho_0Z^2+xa^2 .
+$$
+Hence $\rho_0\,(Z+xZ^2)=(1+x)a+xb+xa^2$, and multiplying by $x/\rho_0$ gives~\eqref{eq:w}.
+\end{proof}
+
+By the additivity of the even part, $\bar\Delta^e=\bar\Delta_0^e+E^e$. By~\eqref{eq:D} and Proposition~\ref{prop:known2},
+\begin{equation}\label{eq:Theta}
+\sum_{i\ge0}D_i\,y^i=\frac1{1+y}+\frac\Theta y,\qquad \Theta=\sum_{j=1}^4w(x_j)\in y\,\F_2[[y]] .
+\end{equation}
+Denote by $h(x)$ the right-hand side of~\eqref{eq:w}. Since squaring is additive, evaluating~\eqref{eq:w} at the $x_j$ and summing gives
+\begin{equation}\label{eq:gamma}
+\Theta^2+\Theta=\sum_{j=1}^4h(x_j) .
+\end{equation}
+
+\section{Power sums}\label{sec:power}
+
+To compute the right-hand side of~\eqref{eq:gamma} we need the power sums of the $x_j$. Dividing $V(x_j)=0$ by $(1+y)^2$ in~\eqref{eq:V}, we see that
+$x_1,\dots,x_4$ are the roots of the polynomial
+\begin{equation}\label{eq:X}
+X^4+\mu\,(X^2+X+1),\qquad\text{where now }\ \mu=\frac{y}{(1+y)^2}\in\F_2[[y]].
+\end{equation}
+This $\mu$ is transcendental over~$\F_2$, so we may identify the indeterminate $\mu$ of the introduction with it. The roots are nonzero.
+
+\begin{Lemma}\label{lem:power}
+Let $P_k=\sum_{j=1}^4x_j^k$ for $k\in\Z$.
+\begin{enumerate}
+\item[(a)] $P_k=\mu\,(P_{k-2}+P_{k-3}+P_{k-4})$ for every $k\in\Z$, $P_{-3}=0$, and $P_k=p_k$ for every $k\ge-2$.
+\item[(b)] $p_{2k}=p_k^2$ for every $k\ge-1$.
+\item[(c)] For every $k\ge0$,
+$$
+p_k=\sum_{l\ge0,\ 2l+3\le k}\bigl([t^{k-3-2l}]\,(1+t+t^2)^l\bigr)\,\mu^{l+1} .
+$$
+\item[(d)] If $k\ge3$ is odd, then $\deg p_k=(k-1)/2$. If $k=2^ak'$ with $a\ge1$ and $k'\ge3$ odd, then $\deg p_k=(k-2^a)/2$. For $k\ge0$, $p_k=0$ if and only if $k=0$ or
+$k$ is a power of~$2$ (including $k=1$).
+\item[(e)] For $k\ge0$, $p_k$ is divisible by $\mu^{\lceil(k+1)/4\rceil}$. If $k\equiv3\pmod4$, then the coefficient of
+$\mu^{(k+1)/4}$ in $p_k$ is~$1$.
+\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+(a) Multiplying $x_j^4=\mu(x_j^2+x_j+1)$ by $x_j^{k-4}$ and summing over~$j$ gives the recurrence. The elementary symmetric functions of the $x_j$ are $0,\mu,\mu,\mu$, so
+$P_0=4=0$, and Newton's identities give $P_1=0$, $P_2=0$ and $P_3=3\mu=\mu$. The recurrence, read backwards for $k=3,2,1$, then gives $P_{-1}=1$, $P_{-2}=1$ and $P_{-3}=0$. So $P_k$
+and $p_k$ have the same initial values and satisfy the same recurrence.
+
+(b) Squaring is additive in characteristic~$2$, so $P_{2k}=P_k^2$ for every $k\in\Z$, and we apply~(a).
+
+(c) Let $R(t)=\prod_j(1+x_jt)=1+\mu(t^2+t^3+t^4)$. In characteristic~$2$, $tR'(t)=\mu t^3$, and
+$$
+\sum_{k\ge1}P_kt^k=\sum_{j=1}^4\frac{x_jt}{1+x_jt}=\frac{tR'(t)}{R(t)}=\frac{\mu t^3}{1+\mu t^2(1+t+t^2)}=\sum_{l\ge0}\mu^{l+1}t^{2l+3}(1+t+t^2)^l .
+$$
+
+(d) If $k\ge3$ is odd, the largest $l$ in~(c) is $(k-3)/2$, and the coefficient of $\mu^{l+1}$ is $[t^0](1+t+t^2)^l=1$. If $k=2^ak'$ with $k'$ odd, then
+$p_k=p_{k'}^{2^a}$ by~(b), so $p_k=0$ for $k'=1$, and $\deg p_k=2^a(k'-1)/2$ for $k'\ge3$.
+
+(e) The coefficient of $\mu^{l+1}$ in~(c) is zero unless $k-3-2l\le2l$, that is, $l+1\ge(k+1)/4$. If $k\equiv3\pmod4$ and $l+1=(k+1)/4$, then $k-3-2l=2l$, and
+$[t^{2l}](1+t+t^2)^l=1$.
+\end{proof}
+
+In particular $r_i\in\mu\F_2[\mu]$ for every $i\ge1$: by~(e), $p_k\in\mu\F_2[\mu]$ for $k\ge0$, and $p_{-1},p_{-2}\in\F_2[\mu]$.
+
+\begin{Proposition}\label{prop:gamma}
+We have $\sum_{j=1}^4h(x_j)=\sum_{i\ge1}\bar\tau_i\,r_i$, evaluated at $\mu=y/(1+y)^2$.
+\end{Proposition}
+
+\begin{proof}
+By~\eqref{eq:X}, $\rho_0(x_j)=x_j^4/\mu$. Hence
+$$
+h(x_j)=\mu\,x_j^{-3}\,g(x_j),\qquad g=(1+x)a+xb+xa^2 .
+$$
+The maps $\bar\tau\mapsto\bar\lambda\mapsto(a,b)\mapsto g$ are additive, so it suffices to compute, for each $i\ge1$, the sum
+$\gamma_i=\mu\sum_jx_j^{-3}g(x_j)$ for $\tau=x^i$, and to check that $\gamma_i=r_i$. We use~\eqref{eq:lambda} and Lemma~\ref{lem:power}(a),(b).
+
+For $i=1$: $\bar\lambda=1$, $a=1$, $b=0$, $g=1$, and $\gamma_1=\mu P_{-3}=0$. On the other hand, $r_1=p_0+\mu(p_{-1}+p_{-2})^2=0$.
+
+For $i=2$: $\bar\lambda=x$, $a=0$, $b=1$, $g=x$, and $\gamma_2=\mu P_{-2}=\mu=\mu p_{-1}^2=r_2$.
+
+For $i=2j+1$ with $j\ge1$, put $m=j-1$: $\bar\lambda=\rho_0x^{2m}$, $a=x^m+x^{m+1}$, $b=x^m$, and
+$$
+g=x^m+x^{m+1}+x^{m+2}+x^{2m+1}+x^{2m+3} .
+$$
+Hence $\gamma_i=\mu(P_{m-3}+P_{m-2}+P_{m-1})+\mu(P_{2m-2}+P_{2m})=P_{m+1}+\mu(p_{m-1}+p_m)^2=p_j+\mu(p_{j-2}+p_{j-1})^2=r_i$.
+
+For $i=2j+2$ with $j\ge1$, put $m=j-1$: $\bar\lambda=\rho_0x^{2m+1}$, $a=x^{m+1}$, $b=x^m+x^{m+1}$, and $g=x^{2m+3}$. Hence $\gamma_i=\mu P_{2m}=\mu p_{j-1}^2=r_i$.
+\end{proof}
+
+\section{End of the proofs}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{th:D}]
+Let $\gamma(y)$ be the series of~\eqref{eq:Dgf}. Since $r_i\in\mu\F_2[\mu]$ and $\mu=y/(1+y)^2$, it lies in $y\F_2[[y]]$. By~\eqref{eq:gamma} and
+Proposition~\ref{prop:gamma}, $\Theta^2+\Theta=\gamma$. The series $\sum_{k\ge0}\gamma^{2^k}$ converges in $y\F_2[[y]]$ and satisfies the same equation. Two solutions of this
+equation in $\F_2[[y]]$ are equal or differ by~$1$, and $\Theta\in y\F_2[[y]]$ by~\eqref{eq:Theta}. So
+\begin{equation}\label{eq:Thetasum}
+\Theta=\sum_{k\ge0}\gamma(y)^{2^k},
+\end{equation}
+and~\eqref{eq:Dgf} follows from~\eqref{eq:Theta}. Since $\gamma\in\F_2(y)$, the series $\Theta$ is algebraic over $\F_2(y)$, and so is $\sum_iD_iy^i$. By the theorem of Christol, Kamae, Mend\`es
+France and Rauzy~\cite{CKMR80} (see also~\cite[Chapter~12]{AS03}), the sequence $(D_i)_{i\ge0}$ is $2$-automatic. By part~(i) of Theorem~\ref{th:main}, the integers $n\ge2$ with $\vv(H_n)=n-1$ are the
+integers $n=4i+5$ with $D_i=1$, and the set of these integers is $2$-automatic as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(ii)]
+By part~(i), the law~\eqref{eq:law} holds if and only if $D_i=1$ for every $i\ge0$, that is, by~\eqref{eq:Theta}, if and only if $\Theta=0$.
+By~\eqref{eq:Thetasum} and $\gamma=\Theta^2+\Theta$, this is equivalent to $\gamma=0$. Since $\mu=y/(1+y)^2$ is transcendental over $\F_2$, $\gamma=0$ is equivalent
+to~\eqref{eq:cond}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:deg8}]
+We have $c_2=1+4\tau_2$, $c_3=4\tau_3$, $c_7=4\tau_7$, so $c_2+c_3+c_7=1+4(\tau_2+\tau_3+\tau_7)$. Since $r_1,\dots,r_8$ are $0,\mu,\mu,0,0,0,\mu,0$,
+$$
+\sum_{i\ge1}\bar\tau_ir_i=(\bar\tau_2+\bar\tau_3+\bar\tau_7)\,\mu .
+$$
+In case~(a) this sum is zero, and Theorem~\ref{th:main}(ii) applies. In case~(b) it is equal to~$\mu$, so $\gamma(y)=y/(1+y)^2$. The series $y/(1+y)\in y\F_2[[y]]$ satisfies
+$\Theta^2+\Theta=y/(1+y)^2$, so $\Theta=y/(1+y)$, and $\sum_iD_iy^i=0$ by~\eqref{eq:Theta}. Hence $H_{4i+5}/2^{4i+3}\equiv0\pmod4$, that is, $\vv(H_{4i+5})\ge4i+5$, for
+every $i\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mono}]
+\emph{Even indices.} By~\eqref{eq:r}, $r_{2j+2}=0$ if and only if $p_{j-1}=0$. Since $p_{-1}=1$, Lemma~\ref{lem:power}(d) shows that this happens if and only if
+$j-1=0$ or $j-1=2^b$ with $b\ge0$, that is, $2j+2=4$ or $2j+2=2^{b+1}+4$.
+
+\emph{Odd indices.} We have $r_1=0$, $r_3=\mu$ and $r_5=p_2+\mu(p_1+p_0)^2=0$, and $5=2^0+4$. It remains to prove that
+$r_{2j+1}=p_j+\mu(p_{j-1}+p_{j-2})^2$ is not zero for $j\ge3$. We use Lemma~\ref{lem:power}(d),(e); by~(d), $\deg p_k\le(k-1)/2$ if $k$ is odd,
+$\deg p_k\le(k-2)/2$ if $k$ is even, and $\deg p_k\le(k-4)/2$ if $4$ divides~$k$, whenever $p_k\ne0$.
+
+If $j\equiv3\pmod4$, then by~(e) the coefficient of $\mu^{(j+1)/4}$ in $p_j$ is~$1$, while $p_{j-1}$ and $p_{j-2}$ are divisible by $\mu^{(j+1)/4}$, because
+$\lceil j/4\rceil=\lceil(j-1)/4\rceil=(j+1)/4$. So $\mu(p_{j-1}+p_{j-2})^2$ is divisible by $\mu^{1+(j+1)/2}$, and $r_{2j+1}\ne0$.
+
+If $j\ge4$ is even, then $j-1\ge3$ is odd and $\deg p_{j-1}=(j-2)/2$, while $p_{j-2}$ is zero or of degree at most $(j-4)/2$. So $\mu(p_{j-1}+p_{j-2})^2$ has degree $j-1$, and $p_j$
+is zero or of degree at most $(j-2)/2<j-1$. Hence $r_{2j+1}\ne0$.
+
+If $j\ge5$ and $j\equiv1\pmod4$, then $j-2\ge3$ is odd and $\deg p_{j-2}=(j-3)/2$, while $p_{j-1}$ is zero or of degree at most $(j-5)/2$, since $4$ divides $j-1$. So $\mu(p_{j-1}+p_{j-2})^2$ has
+degree $j-2$, and $\deg p_j=(j-1)/2<j-2$. Hence $r_{2j+1}\ne0$.
+
+This proves the first assertion. For $\tau=c\,x^i$ with $c$ odd, condition~\eqref{eq:cond} is $r_i=0$, and the second assertion follows from Theorem~\ref{th:main}(ii).
+\end{proof}
+
+\section{Examples and remarks}\label{sec:ex}
+
+\begin{Example}\label{ex:law}
+The law~\eqref{eq:law} holds for the following polynomials, by Corollary~\ref{cor:deg8} or Theorem~\ref{th:mono}. The first line is Stern's sequence.
+$$
+\begin{array}{l|l}
+\rho&H_2,\dots,H_9\\\hline
+\rule{0pt}{2.6ex}1+x+x^2&-1,\ 2,\ 2^2,\ -2^4,\ -2^4\cdot3,\ -2^5,\ 2^6,\ 2^8\\
+1+x+x^2+4x^4&-1,\ 2,\ 2^2\cdot5,\ -2^4\cdot33,\ -2^4\cdot1595,\ 2^5\cdot2375,\ 2^6\cdot6045,\ -2^8\cdot756943\\
+1+x+x^2+4x^5&-1,\ 2,\ 2^2\cdot3,\ 2^4,\ -2^4\cdot177,\ -2^5\cdot1607,\ 2^6\cdot2525,\ 2^8\cdot43541
+\end{array}
+$$
+\end{Example}
+
+\begin{Example}\label{ex:zero}
+Let $\rho(x)=1+x-3x^2-8x^3-8x^4$. Here $c_2+c_3+c_7=-11\equiv5\pmod8$, and Corollary~\ref{cor:deg8}(b) applies. The determinants $H_2,\dots,H_8$ are
+$$
+-1,\quad 2,\quad 2^2\cdot19,\quad 0,\quad -2^4\cdot20691,\quad -2^5\cdot676269,\quad 2^6\cdot11037627 .
+$$
+So $H_5=0$: in Stern's class, the nonvanishing does not hold without a condition on~$\rho$. For $\rho(x)=1+x+5x^2$, in the same case~(b), $H_5=-2^6\cdot125$.
+\end{Example}
+
+\begin{Example}\label{ex:x9}
+Let $\rho(x)=1+x+x^2+4x^9$. Then $\gamma=\mu^3$ with $\mu=y/(1+y)^2$, and the $D_i$ are neither all equal to~$1$ nor all equal to~$0$: \eqref{eq:Dgf} gives
+$$
+(D_i)_{i\ge0}=1,1,0,1,0,0,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,\dots
+$$
+So $\vv(H_n)=n-1$ for $n=5,9,17,29,33,37,\dots$, and $\vv(H_n)\ge n$ for $n=13,21,25,41,\dots$.
+\end{Example}
+
+\begin{Remark}
+Under condition~\eqref{eq:cond}, all the Hankel determinants of the series $\Psi$ of~\eqref{eq:psi} are nonzero, by~\eqref{eq:graft}. So $\Psi$ has an expansion as a Jacobi
+continued fraction, and $f(x)=x/\bigl(U(x)+2x^3\Psi(x)\bigr)$, where $U$ is the quadratic polynomial~\eqref{eq:U}.
+\end{Remark}
+
+\begin{Remark}
+The comparison of $\rho$ with one polynomial of its class modulo~$4$ is not specific to Stern's sequence. In~\cite[Part~E]{HanMahler} it is applied to other classes.
+For example, for $\rho(x)\equiv1+x+2x^2\pmod4$ and under a condition similar to~\eqref{eq:cond}, one has $\vv(H_n)=n-2$ for every even $n\ge2$ and $\vv(H_n)=n-1$ for every odd $n\ge3$.
+\end{Remark}
+
+Finally, we consider the number of independent congruences in condition~\eqref{eq:cond}. For $\deg\tau\le d$ it is the dimension
+of the subspace of $\F_2[\mu]$ generated by $r_1,\dots,r_d$.
+
+\begin{Conjecture}\label{conj:rank}
+For every $q\ge1$, the polynomials $r_1,r_2,\dots,r_{8q}$ generate a subspace of $\F_2[\mu]$ of dimension $3q-2$.
+\end{Conjecture}
+
+For $q=1$ this is clear from the table of Section~\ref{sec:intro}, and it corresponds to the single congruence of Corollary~\ref{cor:deg8}. We checked the conjecture by computer for $q\le128$, with the program
+\texttt{m5check.sage} (in Sage), available at \url{https://github.com/GuoniuHan/m5sternclass}. In this
+range the dimension of the space generated by $r_1,\dots,r_d$ increases exactly at $d=2$ and at $d=8q+1$, $8q+3$, $8q+5$ with $q\ge1$. By Theorem~\ref{th:main}(ii), the conjecture means that, for every $q\ge1$, among
+the $2^{8q}$ classes modulo~$8$ of polynomials $\rho$ of degree at most~$8q$ in Stern's class, exactly $2^{5q+2}$ satisfy the law~\eqref{eq:law}.
+
+\section*{Use of AI}
+The questions studied in this paper were raised by the author.
+The AI assistant Claude (Anthropic) was used extensively, under the author's direction: to explore proof strategies, to find and to write
+first versions of the results and of their proofs, to write the programs, and to edit the text.
+
+\begin{thebibliography}{99}
+
+\bibitem{APWW} J.-P. Allouche, J. Peyri\`ere, Z.-X. Wen and Z.-Y. Wen,
+  \emph{Hankel determinants of the Thue--Morse sequence}, Ann. Inst. Fourier (Grenoble) \textbf{48} (1998), 1--27.
+\bibitem{AS03} J.-P. Allouche and J. Shallit, \emph{Automatic sequences. Theory, applications, generalizations}, Cambridge
+  University Press, Cambridge, 2003.
+\bibitem{Bad} D. Badziahin, \emph{Continued fractions of certain Mahler functions}, Acta Arith. \textbf{188} (2019),
+  no.~1, 53--81.
+\bibitem{BHWY} Y. Bugeaud, G.-N. Han, Z.-Y. Wen and J.-Y. Yao, \emph{Hankel determinants, Pad\'e approximations, and
+  irrationality exponents}, Int. Math. Res. Not. IMRN (2016), no.~5, 1467--1496.
+\bibitem{Carl64} L. Carlitz, \emph{A problem in partitions related to the Stirling numbers}, Bull. Amer. Math. Soc. \textbf{70}
+  (1964), 275--278.
+\bibitem{CKMR80} G. Christol, T. Kamae, M. Mend\`es France and G. Rauzy, \emph{Suites alg\'ebriques, automates et substitutions},
+  Bull. Soc. Math. France \textbf{108} (1980), no.~4, 401--419.
+\bibitem{p94} G.-N. Han, \emph{Hankel continued fraction and its applications},
+  Adv. Math. \textbf{303} (2016), 295--321.
+\bibitem{HanStern} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}, preprint,
+  \texttt{arXiv:2612.26228}, 2026.
+\bibitem{HanMahler} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, preprint, 2026, 269~pp.
+\bibitem{Rez90} B. Reznick, \emph{Some binary partition functions}, in: Analytic number theory (Allerton Park, IL, 1989),
+  Progr. Math., vol.~85, Birkh\"auser Boston, Boston, MA, 1990, 451--477.
+\bibitem{Stern1858} M. Stern, \emph{Ueber eine zahlentheoretische Funktion}, J. Reine Angew. Math. \textbf{55} (1858),
+  193--220.
+
+\end{thebibliography}
+
+\end{document}
